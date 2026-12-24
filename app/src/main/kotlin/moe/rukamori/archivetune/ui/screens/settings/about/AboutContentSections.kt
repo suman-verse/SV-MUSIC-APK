@@ -13,6 +13,7 @@ package moe.rukamori.archivetune.ui.screens.settings
 
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
@@ -35,6 +36,7 @@ import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
 import moe.rukamori.archivetune.R
+import moe.rukamori.archivetune.ui.component.DonationSupportCard
 import moe.rukamori.archivetune.ui.component.IconButton
 import moe.rukamori.archivetune.ui.settings.SettingsDimensions
 import moe.rukamori.archivetune.viewmodels.AboutUiModel
@@ -137,6 +139,18 @@ internal fun AboutSuccessContent(
                     onOpenUri = onOpenUri,
                     modifier = Modifier.fillMaxWidth(),
                 )
+            }
+        }
+
+        item(key = "donation_support", contentType = "about_donation_support") {
+            AboutContentContainer {
+                Column(
+                    modifier = Modifier.fillMaxWidth(),
+                    verticalArrangement = Arrangement.spacedBy(6.dp),
+                ) {
+                    AboutSectionHeader(title = stringResource(R.string.about_support_developer))
+                    DonationSupportCard(modifier = Modifier.fillMaxWidth())
+                }
             }
         }
     }

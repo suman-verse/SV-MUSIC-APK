@@ -576,6 +576,17 @@
     <string name="about_content_desc_discord">Discord</string>
     <string name="about_content_desc_telegram">Telegram</string>
     <string name="about_content_desc_donate">Donate</string>
+    <string name="about_support_developer">Support</string>
+    <string name="donation_title">Support SV Music</string>
+    <string name="donation_message">Your small donation motivates us a lot</string>
+    <string name="donation_scan_hint">Scan with any UPI app</string>
+    <string name="donation_pay_upi">Pay via UPI</string>
+    <string name="donation_later">Maybe later</string>
+    <string name="donation_copied">UPI ID copied</string>
+    <string name="donation_copied_short">Copied</string>
+    <string name="donation_no_upi_app">No UPI app found on this device</string>
+    <string name="donation_qr_content_desc">UPI donation QR code for Suman Kundu</string>
+    <string name="donation_copy_content_desc">Copy UPI ID</string>
     <string name="spotify_recently_played">Recently played</string>
     <string name="spotify_frequently_listened">Frequently listened</string>
 </resources>

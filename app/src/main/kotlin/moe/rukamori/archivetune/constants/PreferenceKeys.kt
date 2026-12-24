@@ -805,6 +805,7 @@ val CountryCodeToName =
 val LaunchCountKey = intPreferencesKey("launch_count")
 val OnboardingCompletedKey = booleanPreferencesKey("onboarding_completed")
 val HasPressedStarKey = booleanPreferencesKey("has_pressed_star")
+val HasSeenDonationDialogKey = booleanPreferencesKey("has_seen_donation_dialog")
 val RemindAfterKey = intPreferencesKey("remind_after")
 
 // Update settings

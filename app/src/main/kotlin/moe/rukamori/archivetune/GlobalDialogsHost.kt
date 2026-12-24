@@ -64,6 +64,7 @@ import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
 import moe.rukamori.archivetune.constants.AppBarHeight
 import moe.rukamori.archivetune.constants.HasPressedStarKey
+import moe.rukamori.archivetune.constants.HasSeenDonationDialogKey
 import moe.rukamori.archivetune.constants.LaunchCountKey
 import moe.rukamori.archivetune.constants.RemindAfterKey
 import moe.rukamori.archivetune.constants.UpdateChannel
@@ -73,6 +74,7 @@ import moe.rukamori.archivetune.playback.PlayerConnection
 import moe.rukamori.archivetune.ui.component.BottomSheetMenu
 import moe.rukamori.archivetune.ui.component.BottomSheetPage
 import moe.rukamori.archivetune.ui.component.BottomSheetPageState
+import moe.rukamori.archivetune.ui.component.DonationDialog
 import moe.rukamori.archivetune.ui.component.MarkdownText
 import moe.rukamori.archivetune.ui.component.MenuState
 import moe.rukamori.archivetune.ui.component.NetworkStatusBanner
@@ -263,6 +265,46 @@ fun BoxScope.GlobalDialogsHost(
                 }
             bottomSheetPageState.show(updateSheetContent)
         }
+    }
+
+    var showDonationDialog by remember { mutableStateOf(false) }
+
+    LaunchedEffect(splashDone) {
+        if (!splashDone) return@LaunchedEffect
+        val hasSeenDonation =
+            withContext(Dispatchers.IO) {
+                context.dataStore[HasSeenDonationDialogKey] ?: false
+            }
+        if (!hasSeenDonation) {
+            delay(800)
+            var waited = 0L
+            val waitStep = 500L
+            val maxWait = 30_000L
+            while (bottomSheetPageState.isVisible && waited < maxWait) {
+                delay(waitStep)
+                waited += waitStep
+            }
+            showDonationDialog = true
+        }
+    }
+
+    if (showDonationDialog) {
+        DonationDialog(
+            onDismiss = {
+                showDonationDialog = false
+                coroutineScope.launch {
+                    try {
+                        withContext(Dispatchers.IO) {
+                            context.dataStore.edit { prefs ->
+                                prefs[HasSeenDonationDialogKey] = true
+                            }
+                        }
+                    } catch (e: Exception) {
+                        reportException(e)
+                    }
+                }
+            },
+        )
     }
 
     var showStarDialog by remember { mutableStateOf(false) }
