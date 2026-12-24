@@ -1,0 +1,38 @@
+workflows:
+  android-debug-arm64:
+    name: Build Debug APK (GMS Mobile arm64)
+    max_build_duration: 60
+    environment:
+      java: 21
+    scripts:
+      - name: Set Android SDK location
+        script: |
+          SDK_DIR="${ANDROID_SDK_ROOT:-$ANDROID_HOME}"
+          echo "sdk.dir=$SDK_DIR" > "$CM_BUILD_DIR/local.properties"
+      - name: Grant execute permission for gradlew
+        script: |
+          chmod +x gradlew
+      - name: Build Debug APK
+        script: |
+          ./gradlew assembleGmsMobileArm64Debug --no-daemon
+    artifacts:
+      - app/build/outputs/apk/**/*.apk
+
+  android-release-arm64:
+    name: Build Release APK (GMS Mobile arm64)
+    max_build_duration: 60
+    environment:
+      java: 21
+    scripts:
+      - name: Set Android SDK location
+        script: |
+          SDK_DIR="${ANDROID_SDK_ROOT:-$ANDROID_HOME}"
+          echo "sdk.dir=$SDK_DIR" > "$CM_BUILD_DIR/local.properties"
+      - name: Grant execute permission for gradlew
+        script: |
+          chmod +x gradlew
+      - name: Build Release APK
+        script: |
+          ./gradlew assembleGmsMobileArm64Release --no-daemon
+    artifacts:
+      - app/build/outputs/apk/**/*.apk
