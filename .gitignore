@@ -101,6 +101,7 @@ output-metadata.json
 core
 core.*
 !/core/
+!/**/src/**/core/
 *.so
 *.bin
 /.trae
